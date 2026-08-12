@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammed Sammas K — Network Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a1f3d;
+    --bg-deep:#071731;
+    --grid:rgba(130,182,255,0.075);
+    --grid-strong:rgba(130,182,255,0.14);
+    --panel:#0e2a4d;
+    --panel-border:rgba(148,199,255,0.22);
+    --ink:#eaf2ff;
+    --ink-dim:#93add0;
+    --ink-faint:#5d7599;
+    --cyan:#6fe3d0;
+    --cyan-dim:rgba(111,227,208,0.35);
+    --amber:#f5a623;
+    --amber-dim:rgba(245,166,35,0.35);
+    --violet:#a693f5;
+    --violet-dim:rgba(166,147,245,0.35);
+    --coral:#f0806a;
+    --coral-dim:rgba(240,128,106,0.35);
+    --green:#7ed6a0;
+    --green-dim:rgba(126,214,160,0.35);
+    --font-display:'Space Grotesk',sans-serif;
+    --font-mono:'IBM Plex Mono',monospace;
+    --font-body:'IBM Plex Sans',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.6;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+      linear-gradient(var(--grid-strong) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-strong) 1px, transparent 1px);
+    background-size: 16px 16px, 16px 16px, 80px 80px, 80px 80px;
+    background-position: -1px -1px;
+  }
+  a{color:var(--cyan);text-decoration:none;}
+  a:focus-visible, button:focus-visible, .rack:focus-visible{
+    outline:2px solid var(--cyan);
+    outline-offset:3px;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--cyan);
+  }
+  h1,h2,h3{font-family:var(--font-display);letter-spacing:-0.01em;}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(7,23,49,0.86);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--panel-border);
+  }
+  .nav-inner{
+    max-width:960px;margin:0 auto;padding:0 28px;
+    display:flex;align-items:center;justify-content:space-between;
+    height:56px;
+  }
+  .nav-mark{
+    font-family:var(--font-mono);font-size:13px;color:var(--ink);
+    display:flex;align-items:center;gap:8px;
+  }
+  .nav-mark .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 6px var(--cyan);}
+  .nav-links{display:flex;gap:22px;font-family:var(--font-mono);font-size:12px;letter-spacing:0.06em;text-transform:uppercase;}
+  .nav-links a{color:var(--ink-dim);transition:color .15s;}
+  .nav-links a:hover{color:var(--cyan);}
+  .nav-toggle{display:none;background:none;border:1px solid var(--panel-border);color:var(--ink);font-family:var(--font-mono);font-size:12px;padding:6px 10px;border-radius:2px;}
+
+  /* HERO */
+  .hero{padding:76px 0 40px;}
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;flex-wrap:wrap;}
+  .hero-text h1{font-size:44px;font-weight:700;color:var(--ink);}
+  .hero-text .role{
+    font-family:var(--font-mono);font-size:16px;color:var(--cyan);margin-top:6px;
+  }
+  .hero-text p.summary{
+    max-width:520px;color:var(--ink-dim);margin-top:18px;font-size:15px;
+  }
+  .hero-meta{
+    font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);
+    display:flex;flex-direction:column;gap:6px;text-align:right;min-width:180px;
+  }
+  .status-chip{
+    display:inline-flex;align-items:center;gap:6px;
+    border:1px solid var(--cyan-dim);color:var(--cyan);
+    font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+    padding:4px 10px;border-radius:2px;align-self:flex-end;
+  }
+  .status-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);}
+
+  /* PHOTO */
+  .hero-photo{position:relative;width:132px;height:132px;flex-shrink:0;}
+  .hero-photo .frame{
+    position:absolute;inset:0;border-radius:50%;overflow:hidden;
+    background:var(--panel);border:1px solid var(--panel-border);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .hero-photo .frame img{width:100%;height:100%;object-fit:cover;display:block;}
+  .hero-photo .frame .initials{font-family:var(--font-display);font-weight:600;font-size:34px;color:var(--ink-faint);}
+  .hero-photo .bracket{position:absolute;width:16px;height:16px;border:1.5px solid var(--cyan);}
+  .hero-photo .bracket.tl{top:-5px;left:-5px;border-right:none;border-bottom:none;}
+  .hero-photo .bracket.br{bottom:-5px;right:-5px;border-left:none;border-top:none;}
+
+  /* ICONS */
+  .icon-ring{
+    width:34px;height:34px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    border:1px solid currentColor;background:var(--bg-deep);
+  }
+  .icon-ring svg{width:17px;height:17px;stroke:currentColor;}
+  .section-head .icon-ring{width:28px;height:28px;}
+  .section-head .icon-ring svg{width:15px;height:15px;}
+  .rack-icon{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;border:1px solid currentColor;background:var(--bg-deep);flex-shrink:0;}
+  .rack-icon svg{width:14px;height:14px;stroke:currentColor;}
+  .c-cyan{color:var(--cyan);}
+  .c-amber{color:var(--amber);}
+  .c-violet{color:var(--violet);}
+  .c-coral{color:var(--coral);}
+  .c-green{color:var(--green);}
+
+  /* SCROLL REVEAL */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+  }
+
+  /* TOPOLOGY */
+  .topology{margin-top:56px;}
+  .topology svg{width:100%;height:auto;display:block;}
+  .node-label{font-family:var(--font-mono);font-size:11px;fill:var(--ink-dim);}
+  .node-label-strong{font-family:var(--font-mono);font-size:11.5px;fill:var(--ink);}
+  .flow{stroke-dasharray:4 6;animation:flow 2.4s linear infinite;}
+  @keyframes flow{to{stroke-dashoffset:-40;}}
+  @media (prefers-reduced-motion: reduce){.flow{animation:none;}}
+
+  section{padding:64px 0;border-top:1px solid var(--panel-border);}
+  .section-head{display:flex;align-items:baseline;gap:14px;margin-bottom:30px;}
+  .section-head h2{font-size:22px;color:var(--ink);}
+  .section-head .tag{font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);}
+
+  /* PROFILE */
+  .profile-panel{
+    background:var(--panel);border:1px solid var(--panel-border);
+    border-radius:3px;padding:24px 26px;font-family:var(--font-mono);font-size:13.5px;color:var(--ink-dim);
+    position:relative;
+  }
+  .profile-panel::before{
+    content:'// summary.cfg';display:block;color:var(--ink-faint);font-size:11px;margin-bottom:14px;
+  }
+  .profile-panel strong{color:var(--ink);font-weight:500;}
+
+  /* CERTIFICATIONS - rack modules */
+  .rack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;}
+  .rack{
+    background:var(--panel);border:1px solid var(--panel-border);border-radius:3px;
+    padding:16px 18px;display:flex;flex-direction:column;gap:10px;
+    transition:border-color .15s, transform .15s;
+  }
+  .rack:hover{border-color:var(--cyan-dim);transform:translateY(-2px);}
+  .rack-top{display:flex;justify-content:space-between;align-items:center;}
+  .rack-top-left{display:flex;align-items:center;gap:8px;}
+  .rack-led{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 6px var(--cyan);flex-shrink:0;}
+  .rack-led.pending{background:var(--amber);box-shadow:0 0 6px var(--amber);animation:pulse 1.6s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+  @media (prefers-reduced-motion: reduce){.rack-led.pending{animation:none;}}
+  .rack-code{font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);letter-spacing:.05em;}
+  .rack-name{font-family:var(--font-display);font-weight:600;font-size:16px;color:var(--ink);}
+  .rack-full{font-family:var(--font-body);font-size:12.5px;color:var(--ink-dim);}
+  .rack-status{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);}
+  .rack-status.pending{color:var(--amber);}
+
+  /* EXPERIENCE - trace path */
+  .trace{position:relative;padding-left:34px;}
+  .trace::before{
+    content:'';position:absolute;left:9px;top:6px;bottom:6px;width:1px;
+    background:linear-gradient(var(--panel-border), var(--panel-border));
+  }
+  .hop{position:relative;padding-bottom:38px;}
+  .hop:last-child{padding-bottom:0;}
+  .hop-marker{
+    position:absolute;left:-34px;top:2px;width:19px;height:19px;border-radius:50%;
+    background:var(--bg-deep);border:1px solid var(--cyan-dim);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-mono);font-size:10px;color:var(--cyan);
+  }
+  .hop-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+  .hop-role{font-family:var(--font-display);font-weight:600;font-size:17px;color:var(--ink);}
+  .hop-org{font-family:var(--font-mono);font-size:12.5px;color:var(--cyan);}
+  .hop-dur{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-faint);}
+  .hop ul{list-style:none;display:flex;flex-direction:column;gap:6px;}
+  .hop li{font-size:14px;color:var(--ink-dim);padding-left:16px;position:relative;}
+  .hop li::before{content:'›';position:absolute;left:0;color:var(--ink-faint);}
+
+  /* SKILLS - terminal */
+  .terminal{
+    background:var(--bg-deep);border:1px solid var(--panel-border);border-radius:3px;overflow:hidden;
+  }
+  .terminal-bar{
+    display:flex;align-items:center;gap:6px;padding:9px 14px;border-bottom:1px solid var(--panel-border);
+    font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);
+  }
+  .terminal-bar span.tdot{width:8px;height:8px;border-radius:50%;background:var(--panel-border);}
+  .terminal-body{padding:18px 22px;font-family:var(--font-mono);font-size:13px;color:var(--ink-dim);}
+  .terminal-body .grp{margin-bottom:16px;}
+  .terminal-body .grp:last-child{margin-bottom:0;}
+  .terminal-body .grp-title{color:var(--ink-faint);}
+  .terminal-body .grp-title::before{content:'# ';}
+  .terminal-body .grp-items{color:var(--cyan);margin-top:3px;}
+  .terminal-body .grp-items .k{color:var(--ink);}
+
+  /* EDUCATION */
+  .edu-panel{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+    background:var(--panel);border:1px solid var(--panel-border);border-radius:3px;padding:20px 24px;
+  }
+  .edu-degree{font-family:var(--font-display);font-weight:600;font-size:17px;color:var(--ink);}
+  .edu-sub{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-dim);margin-top:4px;}
+  .edu-year{font-family:var(--font-mono);font-size:22px;color:var(--cyan);}
+
+  /* CONTACT */
+  .contact-panel{
+    background:var(--bg-deep);border:1px solid var(--panel-border);border-radius:3px;
+    padding:30px 30px;font-family:var(--font-mono);
+  }
+  .contact-prompt{color:var(--ink-faint);font-size:13px;margin-bottom:16px;}
+  .contact-prompt .k{color:var(--cyan);}
+  .contact-line{display:flex;gap:12px;align-items:baseline;margin-bottom:10px;font-size:14px;}
+  .contact-line .field{color:var(--ink-faint);min-width:70px;}
+  .contact-line a, .contact-line span.val{color:var(--ink);}
+  .contact-line a:hover{color:var(--cyan);}
+
+  footer{padding:30px 0 50px;text-align:center;font-family:var(--font-mono);font-size:11.5px;color:var(--ink-faint);}
+
+  @media (max-width:640px){
+    .nav-links{display:none;}
+    .nav-toggle{display:block;}
+    .nav-links.open{
+      display:flex;flex-direction:column;position:absolute;top:56px;left:0;right:0;
+      background:var(--bg-deep);padding:16px 28px;gap:14px;border-bottom:1px solid var(--panel-border);
+    }
+    .hero-text h1{font-size:32px;}
+    .hero-meta{text-align:left;align-items:flex-start;}
+    .status-chip{align-self:flex-start;}
+    section{padding:44px 0;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-mark"><span class="dot"></span> sammas.k</div>
+    <div class="nav-links" id="navLinks">
+      <a href="#profile">Profile</a>
+      <a href="#certifications">Certs</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section class="hero" style="border-top:none;padding-top:76px;">
+    <div class="hero-top">
+      <div class="hero-photo">
+        <div class="bracket tl"></div>
+        <div class="frame">
+          <span class="initials">MS</span>
+        </div>
+        <div class="bracket br"></div>
+      </div>
+      <div class="hero-text">
+        <p class="eyebrow">Portfolio / Network Engineer</p>
+        <h1>Muhammed Sammas K</h1>
+        <p class="role">Routing &amp; Switching · Security · Cloud Infrastructure</p>
+        <p class="summary">4 years of hands-on IT experience across enterprise support, physical network build-outs, and infrastructure security — backed by CCNA, CCNP, MCSE, Azure, AWS and Fortinet certifications, with CCIE in progress.</p>
+      </div>
+      <div class="hero-meta">
+        <span class="status-chip"><span class="dot"></span> CCIE in progress</span>
+        <span>4 yrs experience</span>
+        <span>6 certifications held</span>
+      </div>
+    </div>
+
+    <div class="topology" role="img" aria-label="Diagram showing four skill domains — routing and switching, security, cloud platforms, and systems and support — converging into a central Network Engineer node.">
+      <svg viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+        <line class="flow" x1="150" y1="60" x2="450" y2="150" stroke="var(--cyan)" stroke-opacity="0.55" stroke-width="1.4"/>
+        <line class="flow" x1="750" y1="60" x2="450" y2="150" stroke="var(--cyan)" stroke-opacity="0.55" stroke-width="1.4"/>
+        <line class="flow" x1="150" y1="220" x2="450" y2="150" stroke="var(--cyan)" stroke-opacity="0.55" stroke-width="1.4"/>
+        <line class="flow" x1="750" y1="220" x2="450" y2="150" stroke="var(--cyan)" stroke-opacity="0.55" stroke-width="1.4"/>
+
+        <circle cx="150" cy="60" r="10" fill="var(--bg)" stroke="var(--cyan)" stroke-width="1.6"/>
+        <path d="M144,60 h5 m2,0 h5 M147,57 v6" stroke="var(--cyan)" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+        <text x="150" y="34" text-anchor="middle" class="node-label-strong">Routing &amp; Switching</text>
+        <text x="150" y="86" text-anchor="middle" class="node-label">CCNA / CCNP</text>
+
+        <circle cx="750" cy="60" r="10" fill="var(--bg)" stroke="var(--coral)" stroke-width="1.6"/>
+        <path d="M750,55 l4,2 v4 c0,2.5 -1.8,4 -4,5 c-2.2,-1 -4,-2.5 -4,-5 v-4 z" stroke="var(--coral)" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+        <text x="750" y="34" text-anchor="middle" class="node-label-strong">Security</text>
+        <text x="750" y="86" text-anchor="middle" class="node-label">Fortinet Firewall</text>
+
+        <circle cx="150" cy="220" r="10" fill="var(--bg)" stroke="var(--violet)" stroke-width="1.6"/>
+        <path d="M144.5,222 a4,4 0 0 1 1.2,-7.8 a5,5 0 0 1 9.6,1.3 a3.5,3.5 0 0 1 -0.8,6.5 z" stroke="var(--violet)" stroke-width="1.1" fill="none" stroke-linejoin="round"/>
+        <text x="150" y="198" text-anchor="middle" class="node-label-strong">Cloud Platforms</text>
+        <text x="150" y="246" text-anchor="middle" class="node-label">Azure / AWS</text>
+
+        <circle cx="750" cy="220" r="10" fill="var(--bg)" stroke="var(--green)" stroke-width="1.6"/>
+        <rect x="745" y="214" width="10" height="4.5" rx="0.8" stroke="var(--green)" stroke-width="1.1" fill="none"/>
+        <rect x="745" y="220" width="10" height="4.5" rx="0.8" stroke="var(--green)" stroke-width="1.1" fill="none"/>
+        <text x="750" y="198" text-anchor="middle" class="node-label-strong">Systems &amp; Support</text>
+        <text x="750" y="246" text-anchor="middle" class="node-label">MCSE / IT Ops</text>
+
+        <rect x="382" y="128" width="136" height="44" rx="3" fill="var(--panel)" stroke="var(--cyan)" stroke-width="1.4"/>
+        <text x="450" y="146" text-anchor="middle" class="node-label-strong" style="font-size:11.5px;">Network</text>
+        <text x="450" y="160" text-anchor="middle" class="node-label-strong" style="font-size:11.5px;">Engineer</text>
+      </svg>
+    </div>
+  </section>
+
+  <section id="profile">
+    <div class="section-head">
+      <span class="icon-ring c-cyan"><svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="3"/><path d="M4 17c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/></svg></span>
+      <h2>Profile summary</h2><span class="tag">// who I am</span>
+    </div>
+    <div class="profile-panel reveal">
+      <p>IT professional with <strong>4 years of experience</strong> in IT support, network administration, and infrastructure security. Holds a strong portfolio of industry certifications spanning Cisco networking (<strong>CCNA, CCNP</strong>), Microsoft systems (<strong>MCSE</strong>), cloud platforms (<strong>Microsoft Azure, AWS</strong>), and network security (<strong>Fortinet Firewall</strong>), and is currently pursuing <strong>CCIE</strong>. Seeking a Network Engineer role to apply hands-on networking, cloud, and security expertise to design, deploy, and maintain reliable enterprise infrastructure.</p>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="section-head">
+      <span class="icon-ring c-amber"><svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="4.2"/><path d="M7.3 10.6 6 17l4-2 4 2-1.3-6.4"/></svg></span>
+      <h2>Certifications</h2><span class="tag">// rack status</span>
+    </div>
+    <div class="rack-grid">
+      <div class="rack reveal" tabindex="0">
+        <div class="rack-top">
+          <div class="rack-top-left">
+            <span class="rack-icon c-cyan"><svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round"><rect x="6" y="6" width="8" height="8" rx="1"/><path d="M9 3v3M11 3v3M9 14v3M11 14v3M3 9h3M3 11h3M14 9h3M14 11h3"/></svg></span>
+            <span class="rack-code">CISCO</span>
+          </div>
+          <span class="rack-led"></span>
+        </div>
+        <div class="rack-name">CCNA</div>
+        <div class="rack-full">Cisco Certified Network Associate</div>
+        <div class="rack-status">Held</div>
+      </div>
+      <div class="rack reveal" tabindex="0">
+        <div class="rack-top">
+          <div class="rack-top-left">
+            <span class="rack-icon c-cyan"><svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round"><rect x="6" y="6" width="8" height="8" rx="1"/><path d="M9 3v3M11 3v3M9 14v3M11 14v3M3 9h3M3 11h3M14 9h3M14 11h3"/></svg></span>
+            <span class="rack-code">CISCO</span>
+          </div>
+          <span class="rack-led"></span>
+        </div>
+        <div class="rack-name">CCNP</div>
+        <div class="rack-full">Cisco Certified Network Professional</div>
+        <div class="rack-status">Held</div>
+      </div>
+      <div class="rack reveal" tabindex="0">
+        <div class="rack-top">
+          <div class="rack-top-left">
+            <span class="rack-icon c-violet"><svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round"><rect x="6" y="6" width="8" height="8" rx="1"/><path d="M9 3v3M11 3v3M9 14v3M11 14v3M3 9h3M3 11h3M14 9h3M14 11h3"/></svg></span>
+            <span class="rack-code">MICROSOFT</span>
+          </div>
+          <span class="rack-led"></span>
+        </div>
+        <div class="rack-name">MCSE</div>
+        <div class="rack-full">Microsoft Certified Solutions Expert</div>
+        <div class="rack-status">Held</div>
+      </div>
+      <div class="rack reveal" tabindex="0">
+        <div class="rack-top">
+          <div class="rack-top-left">
+            <span class="rack-icon c-violet"><svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round"><rect x="6" y="6" width="8" height="8" rx="1"/><path d="M9 3v3M11 3v3M9 14v3M11 14v3M3 9h3M3 11h3M14 9h3M14 11h3"/></svg></span>
+            <span class="rack-code">MICROSOFT</span>
+          </div>
+          <span class="rack-led"></span>
+        </div>
+        <div class="rack-name">Azure</div>
+        <div class="rack-full">Microsoft Azure — Cloud Platform</div>
+        <div class="rack-status">Held</div>
+      </div>
+      <div class="rack reveal" tabindex="0">
+        <div class="rack-top">
+          <div class="rack-top-left">
+            <span class="rack-icon c-amber"><svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round"><rect x="6" y="6" width="8" height="8" rx="1"/><path d="M9 3v3M11 3v3M9 14v3M11 14v3M3 9h3M3 11h3M14 9h3M14 11h3"/></svg></span>
+            <span class="rack-code">AWS</span>
+          </div>
+          <span class="rack-led"></span>
+        </div>
+        <div class="rack-name">AWS Cloud</div>
+        <div class="rack-full">Amazon Web Services</div>
+        <div class="rack-status">Held</div>
+      </div>
+      <div class="rack reveal" tabindex="0">
+        <div class="rack-top">
+          <div class="rack-top-left">
+            <span class="rack-icon c-coral"><svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round"><rect x="6" y="6" width="8" height="8" rx="1"/><path d="M9 3v3M11 3v3M9 14v3M11 14v3M3 9h3M3 11h3M14 9h3M14 11h3"/></svg></span>
+            <span class="rack-code">FORTINET</span>
+          </div>
+          <span class="rack-led"></span>
+        </div>
+        <div class="rack-name">Fortinet Firewall</div>
+        <div class="rack-full">Network Security</div>
+        <div class="rack-status">Held</div>
+      </div>
+      <div class="rack reveal" tabindex="0">
+        <div class="rack-top">
+          <div class="rack-top-left">
+            <span class="rack-icon c-cyan"><svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round"><rect x="6" y="6" width="8" height="8" rx="1"/><path d="M9 3v3M11 3v3M9 14v3M11 14v3M3 9h3M3 11h3M14 9h3M14 11h3"/></svg></span>
+            <span class="rack-code">CISCO</span>
+          </div>
+          <span class="rack-led pending"></span>
+        </div>
+        <div class="rack-name">CCIE</div>
+        <div class="rack-full">Cisco Certified Internetwork Expert</div>
+        <div class="rack-status pending">In progress</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="section-head">
+      <span class="icon-ring c-violet"><svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="14" height="9.5" rx="1.4"/><path d="M7.3 6.5V5a1.5 1.5 0 0 1 1.5-1.5h2.4A1.5 1.5 0 0 1 12.7 5v1.5"/><path d="M3 10.8h14"/></svg></span>
+      <h2>Experience</h2><span class="tag">// traceroute --career</span>
+    </div>
+    <div class="trace">
+      <div class="hop reveal">
+        <div class="hop-marker">2</div>
+        <div class="hop-head">
+          <div>
+            <div class="hop-role">IT Support</div>
+            <div class="hop-org">HH Office of Sheikh Hamdan Bin Zayed Al Nahyan</div>
+          </div>
+          <div class="hop-dur">2 years</div>
+        </div>
+        <ul>
+          <li>Provided day-to-day IT user support, resolving hardware and software issues to minimize downtime.</li>
+          <li>Performed routine hardware maintenance and upkeep of IT equipment across the office.</li>
+          <li>Managed IT inventory, tracking equipment and supplies to ensure availability and accountability.</li>
+          <li>Handled file submission and documentation, supporting the senior engineer with day-to-day IT operations.</li>
+        </ul>
+      </div>
+      <div class="hop reveal">
+        <div class="hop-marker">1</div>
+        <div class="hop-head">
+          <div>
+            <div class="hop-role">IT Technician</div>
+            <div class="hop-org">Softex IT Solution</div>
+          </div>
+          <div class="hop-dur">2 years</div>
+        </div>
+        <ul>
+          <li>Carried out fiber splicing and structured cable pulling for network infrastructure installations.</li>
+          <li>Installed and configured CCTV surveillance systems for client sites.</li>
+          <li>Configured access control systems as part of end-to-end security installations.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head">
+      <span class="icon-ring c-green"><svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="12" rx="1.4"/><path d="M6.3 8 8.8 10 6.3 12"/><path d="M10.5 12.4h3.2"/></svg></span>
+      <h2>Technical skills</h2><span class="tag">// show config</span>
+    </div>
+    <div class="terminal reveal">
+      <div class="terminal-bar"><span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>&nbsp;skills.conf</div>
+      <div class="terminal-body">
+        <div class="grp">
+          <div class="grp-title">networking</div>
+          <div class="grp-items"><span class="k">interface</span> Routing &amp; Switching, LAN/WAN, VLAN, VPN <span class="k">(CCNA/CCNP level)</span></div>
+        </div>
+        <div class="grp">
+          <div class="grp-title">security</div>
+          <div class="grp-items"><span class="k">firewall</span> Fortinet configuration &amp; management</div>
+        </div>
+        <div class="grp">
+          <div class="grp-title">cloud</div>
+          <div class="grp-items"><span class="k">platforms</span> Microsoft Azure, Amazon Web Services</div>
+        </div>
+        <div class="grp">
+          <div class="grp-title">systems</div>
+          <div class="grp-items"><span class="k">admin</span> Microsoft Server Administration (MCSE)</div>
+        </div>
+        <div class="grp">
+          <div class="grp-title">it-support</div>
+          <div class="grp-items"><span class="k">ops</span> Troubleshooting, hardware maintenance, inventory management, user support</div>
+        </div>
+        <div class="grp">
+          <div class="grp-title">physical-infrastructure</div>
+          <div class="grp-items"><span class="k">build</span> Fiber splicing, structured cabling, CCTV installation, access control systems</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="section-head">
+      <span class="icon-ring c-coral"><svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8 10 4.3 17.5 8 10 11.7 2.5 8Z"/><path d="M5.5 9.5v3.4c0 1 2 2.1 4.5 2.1s4.5-1.1 4.5-2.1V9.5"/></svg></span>
+      <h2>Education</h2><span class="tag">// record</span>
+    </div>
+    <div class="edu-panel reveal">
+      <div>
+        <div class="edu-degree">Bachelor of Business Administration (BBA)</div>
+        <div class="edu-sub">Completed</div>
+      </div>
+      <div class="edu-year">2024</div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-head">
+      <span class="icon-ring c-cyan"><svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="15" height="11" rx="1.4"/><path d="M3 5.5 10 11l7-5.5"/></svg></span>
+      <h2>Contact</h2><span class="tag">// connect</span>
+    </div>
+    <div class="contact-panel reveal">
+      <div class="contact-prompt"><span class="k">sammas@network</span>:~$ available for Network Engineer roles</div>
+      <div class="contact-line"><span class="field">email</span><a href="mailto:sammaskoyilat@gmail.com">sammaskoyilat@gmail.com</a></div>
+      <div class="contact-line"><span class="field">phone</span><a href="tel:+919072587644">+91 9072587644</a></div>
+    </div>
+  </section>
+
+</div>
+
+<footer>Muhammed Sammas K — Network Engineer Portfolio</footer>
+
+<script>
+  document.getElementById('navToggle').addEventListener('click', function(){
+    var links = document.getElementById('navLinks');
+    var open = links.classList.toggle('open');
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.querySelectorAll('.nav-links a').forEach(function(a){
+    a.addEventListener('click', function(){
+      document.getElementById('navLinks').classList.remove('open');
+      document.getElementById('navToggle').setAttribute('aria-expanded','false');
+    });
+  });
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduceMotion && 'IntersectionObserver' in window){
+    var revealEls = document.querySelectorAll('.reveal');
+    revealEls.forEach(function(el, i){
+      el.style.transitionDelay = (i % 4) * 70 + 'ms';
+    });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.15, rootMargin:'0px 0px -40px 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in-view'); });
+  }
+</script>
+
+</body>
+</html>
